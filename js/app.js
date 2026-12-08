@@ -1644,11 +1644,11 @@ function renderGallery(container) {
                     </div>
 
                     <div style="position:absolute; top:0.75rem; right:0.75rem; display:flex; gap:0.5rem;">
-                         <button onclick="window.downloadGalleryImage('${img.image}', ${img.id})" 
+                         <button onclick="event.stopPropagation(); window.downloadGalleryImage('${img.image}', '${img.id}')" 
                                 style="width:32px; height:32px; border-radius:50%; border:none; background:rgba(255,255,255,0.9); cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
                             <i class="fa-solid fa-download" style="font-size:0.8rem;"></i>
                         </button>
-                        <button onclick="window.deleteGalleryImage(${img.id})" 
+                        <button onclick="event.stopPropagation(); window.deleteGalleryImage('${img.id}')" 
                                 style="width:32px; height:32px; border-radius:50%; border:none; background:rgba(198,40,40,0.9); color:white; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
                             <i class="fa-solid fa-trash" style="font-size:0.8rem;"></i>
                         </button>
@@ -1678,10 +1678,9 @@ window.downloadGalleryImage = (url, id) => {
     document.body.removeChild(link);
 };
 
-window.deleteGalleryImage = (id) => {
+window.deleteGalleryImage = async (id) => {
     if (confirm('Delete this moment?')) {
-        store.deleteGalleryImage(id);
-        renderPage('gallery');
+        await store.deleteGalleryImage(id);
     }
 };
 

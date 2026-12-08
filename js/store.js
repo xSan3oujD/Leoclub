@@ -31,10 +31,12 @@ export class Store {
         collections.forEach(colName => {
             const q = query(collection(db, colName));
             onSnapshot(q, (snapshot) => {
-                this.data[colName] = snapshot.docs.map(doc => ({
-                    id: doc.id,
-                    ...doc.data()
-                }));
+                this.data[colName] = snapshot.docs.map(doc => {
+                    const data = doc.data();
+                    return colName === 'gallery'
+                        ? { ...data, id: doc.id }
+                        : { id: doc.id, ...data };
+                });
 
                 // Special handling for nested requirements in families if needed
                 if (colName === 'families') {
